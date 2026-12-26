@@ -336,18 +336,6 @@ button:hover {
     height: 250px; 
 }
 
-#loadingIndicator {
-    text-align: center;
-    display: none;
-    padding: 10px;
-    margin-top: 10px;
-    background-color: #1a1a1a;
-    border-left: 3px solid #33ff33;
-    color: #c7c7c7;
-    font-size: 0.95em;
-    margin: 10px 0;
-}
-
 .screen-image {
     text-align: center;
     margin: 20px 0;
@@ -372,19 +360,8 @@ button:hover {
     object-fit: cover;
 }
 
-.apiDisplay {
-    display: none;
-    padding: 10px;
-    margin-top: 10px;
-    background-color: #1a1a1a;
-    border-left: 3px solid #33ff33;
+.project-date {
     color: #c7c7c7;
-    font-size: 0.95em;
-    margin: 10px 0;
-}
-
-.hideButton {
-    display: none;
 }
 
 .fade-in {
