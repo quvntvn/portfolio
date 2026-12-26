@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quentin Bucher</title>
+    <meta name="description" content="Le portfolio de Quentin Bucher en deux versions : avant l'IA et après l'IA.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script>
+        // les anciens liens directs vers le CV continuent de marcher
+        if (new URLSearchParams(location.search).has('skipLoading')) location.replace('avant-ia.html?skipLoading=true');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+    <link rel="stylesheet" href="css/entree.css">
+</head>
+<body>
+<main class="entree" id="entree">
+    <h1 class="sr">Quentin Bucher</h1>
+    <p class="sr">Un même parcours, deux époques : avant et après l’IA.</p>
+
+    <!-- la même scène, deux rendus : en caractères à gauche, en couleurs à droite -->
+    <div class="monde avant" aria-hidden="true">
+        <pre id="decor"></pre>
+        <pre id="perso"></pre>
+        <p class="nom"><span>Quentin</span><span>Bucher</span></p>
+        <p class="sous"><span>Un même parcours,</span><span>deux époques.</span></p>
+    </div>
+    <div class="monde apres" aria-hidden="true">
+        <canvas id="toile"></canvas>
+        <p class="nom"><span>Quentin</span><span>Bucher</span></p>
+        <p class="sous"><span>Un même parcours,</span><span>deux époques.</span></p>
+    </div>
+    <div class="barre" id="barre" aria-hidden="true"><span><svg viewBox="0 0 40 24" fill="currentColor"><path d="M13 3v18L2 12zM27 3v18l11-9z"/></svg></span></div>
+
+    <nav aria-label="Choisir une version">
+        <a class="porte p-avant" href="avant-ia.html" data-cote="avant"><strong>Avant l’IA</strong><span>CV et projets, en vert sur noir.</span></a>
+        <a class="porte p-apres" href="apres-ia.html" data-cote="apres"><strong>Après l’IA</strong><span>Mon parcours, à vélo puis en voiture.</span></a>
+    </nav>
+</main>
+<script src="js/dessin.js"></script>
+<script src="js/entree.js"></script>
+</body>
+</html>

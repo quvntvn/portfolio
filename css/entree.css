@@ -1,0 +1,248 @@
+/* Page d'entrée : la scène est coupée en deux par --x, « avant » à gauche, « après » à droite */
+:root {
+    color-scheme: dark;
+    --vert: #33ff33;
+    --noir: #0a0a0a;
+    --bleu: #0b4ea2;
+    --mono: "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+    --panneau: Overpass, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--noir);
+    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.entree {
+    --x: 50vw;
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 420px;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.monde {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.avant {
+    background: var(--noir);
+    color: var(--vert);
+    font-family: var(--mono);
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+.apres {
+    background: linear-gradient(#245fa6, #4f8cc6 26%, #a9cbe0 48%, #ffdcb2 68%, #86b45f 68%, #4a4e59 71%, #4a4e59 84%, #7da657 84%);
+    color: #fff;
+    font-family: var(--panneau);
+    clip-path: inset(0 0 0 var(--x));
+}
+
+.apres canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+pre {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    font-family: inherit;
+    white-space: pre;
+    letter-spacing: 0;
+}
+
+#decor { color: #23a023; }
+
+.nom,
+.sous {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: .34em;
+    white-space: nowrap;
+}
+
+.nom span:first-child,
+.sous span:first-child { text-align: right; }
+
+.nom {
+    top: clamp(24px, 7vh, 72px);
+    font-size: clamp(41px, 7.4vw, 104px);
+    line-height: 1;
+}
+
+.sous {
+    top: calc(clamp(24px, 7vh, 72px) + clamp(41px, 7.4vw, 104px) + 6px);
+    font-size: clamp(16px, 1.9vw, 25px);
+    line-height: 1.35;
+}
+
+.avant .nom { font-weight: 700; letter-spacing: -.045em; }
+.apres .nom { font-weight: 900; letter-spacing: -.02em; }
+.apres .sous { font-weight: 700; }
+
+/* la barre à tirer */
+.barre {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 44px;
+    margin-left: -22px;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.barre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    width: 4px;
+    background: #fff;
+}
+
+.barre span {
+    position: absolute;
+    top: var(--poignee, 78%);
+    left: 0;
+    margin-top: -22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #0a0a0a;
+    display: grid;
+    place-items: center;
+    transition: transform .15s;
+}
+
+.barre:hover span { transform: scale(1.12); }
+.barre svg { width: 26px; }
+
+/* les deux portes */
+nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(clamp(14px, 4vh, 40px), env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px;
+    padding-inline: clamp(12px, 3vw, 48px);
+    transition: opacity .3s, transform .3s;
+}
+
+.porte {
+    justify-self: center;
+    width: min(430px, 100%);
+    padding: clamp(14px, 2vw, 24px) clamp(14px, 2.2vw, 28px);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s, color .2s, box-shadow .2s, transform .12s;
+}
+
+.porte strong {
+    display: block;
+    font-size: clamp(22px, 3.1vw, 42px);
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.porte span {
+    display: block;
+    margin-top: 7px;
+    font-size: clamp(14px, 1.35vw, 18px);
+    line-height: 1.36;
+    text-wrap: pretty;
+}
+
+.porte:active { transform: scale(.975); }
+.porte:focus-visible { outline: 4px solid #ffd21f; outline-offset: 4px; }
+
+.p-avant {
+    background: var(--noir);
+    color: var(--vert);
+    border: 2px solid var(--vert);
+    font-family: var(--mono);
+}
+
+.p-avant strong { letter-spacing: -.04em; }
+
+.p-avant strong::after {
+    content: "_";
+    animation: clignote 1s step-end infinite;
+}
+
+@keyframes clignote { 50% { opacity: 0; } }
+
+.p-avant:hover { background: var(--vert); color: var(--noir); }
+
+.p-apres {
+    background: var(--bleu);
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 4px var(--bleu), inset 0 0 0 7px #fff;
+    font-family: var(--panneau);
+}
+
+.p-apres strong { font-weight: 900; padding-top: .1em; }
+
+.p-apres:hover {
+    background: #fff;
+    color: var(--bleu);
+    box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px var(--bleu);
+}
+
+/* une porte est choisie : elle prend tout l'écran */
+.part nav { opacity: 0; transform: translateY(20px); }
+.part .barre { opacity: 0; transition: opacity .3s .3s; }
+
+@media (max-width: 600px) {
+    nav { gap: 18px; padding-inline: 12px; }
+    .porte { padding: 15px 13px 13px; align-self: stretch; }
+    .porte strong { font-size: clamp(18px, 5.9vw, 25px); }
+    .p-avant strong::after { content: none; }
+    .p-apres { border-radius: 15px; }
+    .nom { font-size: clamp(34px, 11.4vw, 60px); }
+    .sous { top: calc(clamp(24px, 7vh, 72px) + clamp(34px, 11.4vw, 60px) + 6px); }
+    .avant .nom { font-size: clamp(30px, 10.2vw, 54px); }
+}
+
+@media (max-height: 480px) {
+    .porte span { display: none; }
+    .nom { top: 14px; font-size: 40px; }
+    .sous { top: 58px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
