@@ -1,420 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quentin Bucher Portfolio</title>
-    <link rel="stylesheet" media="screen" href="css/style.css">
+    <title>Quentin Bucher</title>
+    <meta name="description" content="Le portfolio de Quentin Bucher en deux versions : avant l'IA et après l'IA.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script>
+        // les anciens liens directs vers le CV continuent de marcher
+        if (new URLSearchParams(location.search).has('skipLoading')) location.replace('avant-ia.html?skipLoading=true');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+    <link rel="stylesheet" href="css/entree.css">
 </head>
-    <body>
-        <div id="loading-screen">
-            <div id="terminal"></div>
-        </div>
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="index.html?skipLoading=true">CV</a></li>
-                <li><a href="projects.html">Projets</a></li>
-                <li><a href="hobbies.html">Mini-jeux</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="content-wrapper">
-            <div id="main-content" style="display:none;">
-                <div class="fade-in">
-                <header>
-                    <div class="profile-photo">
-                        <img src="assets/images/quentin.jpg" alt="Photo de profile">
-                    </div>
-                    <div class="section-title">
-                    <h1>QUENTIN BUCHER</h1>
-                </div>
-                    <center><p>Concepteur Développeur Mainframe COBOL & Web – z/OS | DB2 | Fullstack</p><br>
-                        <div class="cv-download">
-                            <a href="Quentin_Bucher_CV.pdf" download="Quentin_Bucher_CV" class="download-button">Télécharger mon CV</a>
-                        </div>
-                    </center>
-                </header>
-            </div>
-                <div class="fade-in">
-                    <section>
-                        <div class="section-title">
-                            <h2>À PROPOS</h2>
-                        </div>
-                        <div class="content-section">
-                            &emsp;&emsp;&emsp;&emsp;&emsp;Développeur avec double compétence Mainframe et Web (Bac+5), spécialisé COBOL z/OS. Expérience en environnement assurance/bancaire sur des traitements batch critiques (COBOL/DB2/JCL).<br>
-                            Je combine maîtrise des systèmes legacy et culture web pour intervenir sur la maintenance, l’évolution et la modernisation d’applications.<br>
-                        </div>
-                    </section>
-            </div>   
-            <div class="fade-in">         
-                <section id="experiences">
-                    <div class="section-title">
-                    <h2>EXPERIENCES PROFESSIONNELLES</h2>
-                    <button class="toggle-detail">&#9660;</button>
-                </div>
-                    <div class="experience">
+<body>
+<main class="entree" id="entree">
+    <h1 class="sr">Quentin Bucher</h1>
+    <p class="sr">Un même parcours, deux époques : avant et après l’IA.</p>
 
-                        <div class="experience-summary">
-                            Juillet 2026 - Octobre 2026 : Développeur / Analyste COBOL Mainframe chez Groupe INTM (Mission Crédit Agricole Titres)
-                        </div>
+    <!-- la même scène, deux rendus : en caractères à gauche, en couleurs à droite -->
+    <div class="monde avant" aria-hidden="true">
+        <pre id="decor"></pre>
+        <pre id="perso"></pre>
+        <p class="nom"><span>Quentin</span><span>Bucher</span></p>
+        <p class="sous"><span>Un même parcours,</span><span>deux époques.</span></p>
+    </div>
+    <div class="monde apres" aria-hidden="true">
+        <canvas id="toile"></canvas>
+        <p class="nom"><span>Quentin</span><span>Bucher</span></p>
+        <p class="sous"><span>Un même parcours,</span><span>deux époques.</span></p>
+    </div>
+    <div class="barre" id="barre" aria-hidden="true"><span><svg viewBox="0 0 40 24" fill="currentColor"><path d="M13 3v18L2 12zM27 3v18l11-9z"/></svg></span></div>
 
-                        <div class="experience-detail">
-                            Entreprise : Groupe INTM (CDI) — Mission chez Crédit Agricole Titres<br>
-                            Lieu : Brunoy (sur site)<br>
-                            Durée : 4 mois (Juillet 2026 - Octobre 2026)<br>
-                            Mission :
-                            <ul>
-                                <li>Consultant Mainframe COBOL sur des environnements bancaires et assurance</li>
-                                <li>Maintenance évolutive et corrective d’applications critiques</li>
-                                <li>Analyse d’impacts</li>
-                                <li>Développement COBOL et traitements batch</li>
-                                <li>Rédaction de documentation technique</li>
-                                <li>Phases de tests et accompagnement des mises en production</li>
-                            </ul>
-                            Technologie : COBOL, traitements batch, Mainframe IBM<br>
-                        </div>
-
-                        <div class="experience-summary">
-                            Janvier 2026 - Juin 2026 : Mainframe COBOL Developer / Analyst chez Groupe Alteis (Mission Aubay – Pacifica, Crédit Agricole)
-                        </div>
-
-                        <div class="experience-detail">
-                            Entreprise : Groupe Alteis — Mission chez Aubay pour Pacifica (Crédit Agricole)<br>
-                            Durée : Janvier 2026 - Juin 2026<br>
-                            Mission :
-                            <ul>
-                                <li>Intervention en tant que développeur / analyste COBOL au sein d’un centre de services (CDS)</li>
-                                <li>Développement et maintenance de programmes COBOL liés aux recours de sinistres</li>
-                                <li>Création, modification et correction de programmes batch en environnement mainframe</li>
-                                <li>Manipulation de bases de données (DB2 / fichiers ALEX ou équivalent VSAM)</li>
-                                <li>Utilisation de l’interface TSO/ISPF pour le développement, les tests et la gestion des traitements</li>
-                                <li>Analyse d’impacts, correction d’anomalies et évolution des traitements existants</li>
-                                <li>Travail en environnement de production avec suivi de tickets</li>
-                            </ul>
-                            Technologie : COBOL, JCL, DB2, TSO/ISPF, z/OS<br>
-                        </div>
-
-                        <div class="experience-summary">
-                            Septembre 2025 - Décembre 2025 : Développeur Cobol chez Astek (Mission Euro-Information/Site Wordpress)
-                        </div>
-
-                        <div class="experience-detail">
-                            Entreprise : Astek — Mission chez Euro Information<br>
-                            Durée : 3 mois<br>
-                            Mission :
-                            <ul>
-                                <li>Participation au développement et à la maintenance des applications Mainframe du programme SALT (assurances affinitaires)</li>
-                                <li>Création, mise à jour et documentation de traitements batch (COBOL/DB2/IMS) pour le ciblage, l’extraction, la suppression et la restitution de données</li>
-                                <li>Mise en conformité RGPD des traitements et données manipulées</li>
-                                <li>Rédaction de cartographies techniques détaillées des programmes</li>
-                                <li>Rédaction de spécifications fonctionnelles pour l’évolution des traitements</li>
-                                <li>Contribution aux batchs de gestion de contrats : analyse d’impacts, correction d’anomalies, évolution de programmes existants</li>
-                            </ul>
-                            Technologie : COBOL, JCL, DB2, IMS, z/OS<br><br>
-                            Entreprise : Astek — Mission en interne pour l'association agir ensemble contre les VSS<br>
-                            Durée : 2 semaines<br>
-                            Mission :
-                            <ul>
-                                <li>Création de Composants WordPress</li>
-                                <li>Création des pages Grâce aux Composants créés</li>
-                                <li>Proposition de design</li>
-                                <li>Tests des fonctionnalités</li>
-                            </ul>
-                            Technologie : Wordpress, JavaScript, CSS<br>
-                            site : <a href="https://agirensemblecontrelesvss.com/" target="_blank" rel="noopener noreferrer">agirensemblecontrelesvss</a>
-                        </div>
-
-                        <div class="experience-summary">
-                            2022-2024 : Développeur Alternant chez Cloud 42
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Cloud 42 <br>
-                            Durée : 2 ans<br>
-                            Mission : Développement d'une plateforme de vente de licence de logiciel en ligne <br>
-                            &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Développement d'un site vitrine via wordpress <br>
-                            Technologie : C#, HTML, CSS, SQL, Wordpress <br>
-                        </div>
-                        <div class="experience-summary">
-                            Novembre 2021-Août 2022 : Développeur Alternant chez Re-Saclay<br>
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Re-Saclay<br>
-                            Durée : 1 an<br>
-                            Mission : Développement et mise en place du site de l'entreprise <br>
-                            &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Développement d'un pro-logiciel de gestion de budget <br>
-                            Technologie : Wordpress, Flutter, SQL<br>
-                        </div>
-                        <div class="experience-summary">
-                            Novembre 2020-Juin 2021 : Développeur Alternant chez Carrefour<br>
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Carrefour (siège)<br>
-                            Durée : 1 an<br>
-                            Mission : Amélioration d'un logiciel de gestion de stock d'article en promotion <br>
-                            Technologie : C#, CSS, SQL<br>
-                        </div>
-                        <div class="experience-summary">
-                            2020-2021 : Job étudiant : Caissier gondolier en CDI chez Intermarché<br>
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Intermarché Villebon-sur-Yvette <br>
-                            Durée : 1 an tous les samedis aprés-midi<br>
-                            Mission : Gestion de la caisse et de la gondole<br>
-                        </div>
-                        <div class="experience-summary">
-                            Début 2020 : Stage en programmation informatique VBA chez Siemens<br>
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Siemens Mobility France<br>
-                            Durée : 5 semaines<br>
-                            Mission : Faire évoluer et optimiser un tableau de bord de management de projet<br>
-                            Technologie : VBA<br>
-                        </div>
-                        <div class="experience-summary">
-                            Mai-Juin 2019 : Stage en maintenance informatique chez Chrystal informatique<br>
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Chrystal informatique<br>
-                            Durée : 5 semaines<br>
-                            Mission : Réparation d'ordinateur et maintenance informatique <br>
-                        </div>
-                        <div class="experience-summary">
-                            Été 2017 : Employé municipal à la résidence pour personnes âgées de Villebon-sur-Yvette<br>
-                        </div>
-                        <div class="experience-detail">
-                            Mairie : Villebon-sur-Yvette<br>
-                            Durée : 2 semaines<br>
-                            Mission : Entretien des espaces verts et des locaux<br>
-                        </div>
-                        <div class="experience-summary">
-                            Décembre 2014 : Stage de 3ème dans la concession Villebon automobile
-                        </div>
-                        <div class="experience-detail">
-                            Entreprise : Villebon automobile<br>
-                            Durée : 1 semaine<br>
-                            Mission : Découverte du métier de vendeur automobile<br>
-                        </div>
-                    </div>
-                </section>
-            </div>  
-            <div class="fade-in">
-                <section id="formation">
-                    <div class="section-title">
-                        <h2>DIPLÔMES & FORMATIONS</h2>
-                        <button class="toggle-detail">&#9660;</button>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2025 : Concepteur Développeur - Mainframe
-                    </div>
-                    <div class="formation-detail">
-                        <strong>Préparation Opérationnelle à l'Emploi Individuelle (POEI)</strong><br>
-                        Organisme de formation : Estiac Agile Concept<br>
-                        Durée : 399 heures (du 06/01/2025 au 25/03/2025)<br>
-                        Lieu : 1 Rue du Centre - 93160 Noisy-le-Grand<br>
-                        Objectif : Acquisition des compétences nécessaires pour occuper un poste de développeur Mainframe<br>
-                        Contenu pédagogique :
-                        <ul>
-                            <li>Introduction au système Mainframe sous z/OS</li>
-                            <li>Analyse & Algorithmique - Méthode Top-Down</li>
-                            <li>Environnement Mainframe sous z/OS - Composants & langage de contrôle de travaux</li>
-                            <li>COBOL - Programmation</li>
-                            <li>DB2/SQL - Fondamentaux et Requêtes Interactives</li>
-                            <li>Initiation à la modélisation des données - MERISE</li>
-                            <li>DB2/SQL - Techniques Avancées et Programmation Intégrée</li>
-                            <li>CICS Programmation</li>
-                        </ul>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2024 : Mastère Architecte Web
-                    </div>
-                    <div class="formation-detail">
-                        <strong>Diplôme de niveau Bac +5</strong><br>
-                        Organisme de formation : Institut F2I - Vincennes<br>
-                        Durée : 2 ans (2022-2024)<br>
-                        Objectif : Concevoir et développer des architectures web performantes et sécurisées.<br>
-                        Contenu pédagogique :
-                        <ul>
-                            <li>Développement avancé en JavaScript, PHP et Node.js</li>
-                            <li>Architecture logicielle et méthodologies Agile</li>
-                            <li>Cloud computing et DevOps</li>
-                            <li>Conception d’API et microservices</li>
-                            <li>Gestion de bases de données relationnelles et NoSQL</li>
-                        </ul>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2022 : Bachelor 3e année - Mobilité et Objets Connectés, Informatique
-                    </div>
-                    <div class="formation-detail">
-                        <strong>Cursus suivi, diplôme non obtenu</strong><br>
-                        Organisme de formation : ESGI - Paris<br>
-                        Durée : 2 an (2020-2022)<br>
-                        Objectif : Développer des applications mobiles et des objets connectés.<br>
-                        Contenu pédagogique :
-                        <ul>
-                            <li>Développement mobile (Android, iOS, Flutter)</li>
-                            <li>Programmation embarquée et objets connectés</li>
-                            <li>Gestion de projets et méthodologies Agile</li>
-                            <li>Déploiement et sécurité des applications mobiles</li>
-                        </ul>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2020 : BTS SIO option SLAM
-                    </div>
-                    <div class="formation-detail">
-                        <strong>Diplôme de niveau Bac +2</strong><br>
-                        Organisme de formation : Lycée Saint Gabriel - Bagneux<br>
-                        Durée : 2 ans (2018-2020)<br>
-                        Objectif : Développer des applications métiers et gérer des bases de données.<br>
-                        Contenu pédagogique :
-                        <ul>
-                            <li>Programmation en Java, C#, SQL</li>
-                            <li>Conception et développement d’applications</li>
-                            <li>Gestion des bases de données et sécurité</li>
-                            <li>Administration de systèmes et réseaux</li>
-                        </ul>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2018 : Baccalauréat STI2D
-                    </div>
-                    <div class="formation-detail">
-                        <strong>Diplôme de niveau Bac</strong><br>
-                        Organisme de formation : Lycée Vilgénis - Massy<br>
-                        Spécialité : Énergie et Environnement (EE)<br>
-                        Durée : 2 ans (2016-2018)<br>
-                        Objectif : Étudier les technologies liées à l’énergie et l’environnement.<br>
-                        Contenu pédagogique :
-                        <ul>
-                            <li>Électronique et électrotechnique</li>
-                            <li>Programmation et modélisation</li>
-                            <li>Conception et innovation technologique</li>
-                        </ul>
-                    </div>
-            
-                    <div class="formation-summary">
-                        2018 : Permis B
-                    </div>
-                    <div class="formation-detail">
-                        Obtention du permis de conduire<br>
-                        Véhiculé
-                    </div>
-            
-                    <div class="formation-summary">
-                        2016 : Séjour linguistique en Irlande
-                    </div>
-                    <div class="formation-detail">
-                        Objectif : Amélioration de l'anglais oral et écrit via une immersion complète.
-                    </div>
-            
-                    <div class="formation-summary">
-                        2015 : Brevet des collèges
-                    </div>
-                    <div class="formation-detail">
-                        Diplôme national du brevet des collèges<br>
-                        Organisme de formation : Collège Jules Verne – Villebon-sur-Yvette
-                    </div>
-                </section>
-            </div>            
-            <div class="fade-in">
-                <section>
-                    <div class="section-title">
-                        <h2>LANGAGES INFORMATIQUES ÉTUDIÉS</h2>
-                    </div>
-                    <p>COBOL, HTML5, PHP, CSS, C#, C++, C, SQL Server, Python, Java, JavaScript, Kotlin, Swift, Node.js, Flutter</p>
-                </section>
-            </div>            
-            <div class="fade-in">
-                    <section>
-                        <div class="section-title">
-                        <h2>LANGUES</h2>
-                    </div>
-                        <p>Français : Langue natale<br>
-                            
-                            Anglais : Lu, écrit, parlé</p>
-                        </section>
-                    </div>
-                    <div class="fade-in">
-                        <section>
-                            <div class="section-title">
-                            <h2>CENTRES D’INTÉRÊT</h2>
-                        </div>
-                            <p>Musculation<br>
-                                
-                                Podcasts sur la géopolitique<br>
-
-                                Jeux vidéos<br>
-
-                                Boxe<br>
-
-                                Coding game<br>
-
-                                Figma
-                                <br><br><br>
-                                
-                            </p>
-                        </section>
-                    </div>
-                    </div>
-                
-                </div>
-
-                <script src="./js/script.js"></script>
-                <script>
-                document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-            } else {
-                entry.target.classList.remove("visible");
-            }
-        });
-    });
-
-    document.querySelectorAll('.fade-in').forEach((item) => {
-        observer.observe(item);
-    });
-});
-
-                
-                document.addEventListener('DOMContentLoaded', function() {
-                    document.querySelectorAll('.experience-detail, .formation-detail').forEach(detail => {
-                        detail.style.display = 'none';
-                    });
-                
-                    const toggleButtons = document.querySelectorAll('.toggle-detail');
-                
-                    toggleButtons.forEach(button => {
-                        button.addEventListener('click', function() {
-                            const section = this.closest('section');
-                            const details = section.querySelectorAll('.experience-detail, .formation-detail');
-                
-                            details.forEach(detail => {
-                                if (detail.style.display === 'none' || detail.style.display === '') {
-                                    detail.style.display = 'block';
-                                    this.innerHTML = '&#9650;';
-                                } else {
-                                    detail.style.display = 'none';
-                                    this.innerHTML = '&#9660;';
-                                }
-                            });
-                        });
-                    });
-                });
-                
-                </script>
-                    
-                    <footer>
-                        <div class="cv-download">
-                            <a href="Quentin_Bucher_CV.pdf" download="Quentin_Bucher_CV" class="download-button">Télécharger mon CV</a>
-                        </div>
-                        <p>quentin.bucher.pro@gmail.com<br>Langages utilisés pour ce site : HTML, CSS, JavaScript</p>
-                    </footer>
-                    
-            </body>
-            </html>
+    <nav aria-label="Choisir une version">
+        <a class="porte p-avant" href="avant-ia.html" data-cote="avant"><strong>Avant l’IA</strong><span>CV et projets, en vert sur noir.</span></a>
+        <a class="porte p-apres" href="apres-ia.html" data-cote="apres"><strong>Après l’IA</strong><span>Mon parcours, à vélo puis en voiture.</span></a>
+    </nav>
+</main>
+<script src="js/dessin.js"></script>
+<script src="js/entree.js"></script>
+</body>
+</html>

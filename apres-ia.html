@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La route de Quentin</title>
+    <meta name="description" content="Le parcours de Quentin Bucher de 2014 à 2026, à vélo puis en voiture, avec un panneau à chaque étape et six applis à essayer à l'arrivée.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&family=Poppins:wght@500;700&family=Quicksand:wght@500;700&display=swap">
+    <link rel="stylesheet" href="css/apres-ia.css">
+</head>
+<body>
+<main>
+
+<header id="route">
+ <div class="scene" id="scene">
+  <canvas aria-hidden="true"></canvas>
+  <div class="depart" data-i="0">
+   <div class="pan">
+    <h1>Quentin Bucher</h1>
+    <p>Douze ans de route, du stage de 3<sup>e</sup> à mes six applis.</p>
+    <ul class="km">
+     <li><button data-va="4">Massy <span>2018</span></button></li>
+     <li><button data-va="9">Vincennes <span>2024</span></button></li>
+     <li><button data-va="14">Aire des applis <span>2026</span></button></li>
+    </ul>
+    <button class="lance" id="lance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1.300 1.300 0 0 0 2 1.100l12-7.500a1.300 1.300 0 0 0 0-2.200L9 3.400a1.300 1.300 0 0 0-2 1.100z"/></svg>Lancer la balade</button>
+   </div>
+  </div>
+
+  <article class="stop" data-i="1"><div class="plaques"><p class="ville">Villebon-sur-Yvette</p><p class="date">Déc. 2014</p></div>
+   <div class="pan"><h3>Stage de 3<sup>e</sup> au garage</h3><p>Une semaine chez Villebon Automobile pour découvrir le métier de vendeur auto. Le brevet suit en 2015, au collège Jules Verne.</p></div></article>
+  <article class="stop" data-i="2"><div class="plaques"><p class="ville">Irlande</p><p class="date">2016</p></div>
+   <div class="pan"><h3>Séjour linguistique</h3><p>Immersion totale pour progresser en anglais. Ici on roule à gauche, et les moutons sont prioritaires.</p></div></article>
+  <article class="stop" data-i="3"><div class="plaques"><p class="ville">Villebon-sur-Yvette</p><p class="date">Été 2017</p></div>
+   <div class="pan"><h3>Job d’été</h3><p>Deux semaines comme employé municipal dans une résidence pour personnes âgées : les espaces verts et l’entretien des locaux.</p></div></article>
+  <article class="stop" data-i="4"><div class="plaques"><p class="ville">Massy</p><p class="date">2018</p></div>
+   <div class="pan"><h3>Le bac et le permis, la même année</h3><p>Bac STI2D au lycée Vilgénis, spécialité énergie et environnement. Et le permis B : on range le vélo.</p></div></article>
+  <article class="stop" data-i="5"><div class="plaques"><p class="ville">Bagneux</p><p class="date">2018 – 2020</p></div>
+   <div class="pan"><h3>BTS informatique</h3><p>Deux ans au lycée Saint Gabriel, et deux stages : réparer des ordinateurs chez Chrystal Informatique, puis un tableau de bord de projet chez Siemens Mobility.</p></div></article>
+  <article class="stop" data-i="6"><div class="plaques"><p class="ville">Villebon-sur-Yvette</p><p class="date">2020 – 2021</p></div>
+   <div class="pan"><h3>Le samedi, je suis en caisse</h3><p>Job étudiant à l’Intermarché, un après-midi par semaine : la caisse et la mise en rayon.</p></div></article>
+  <article class="stop" data-i="7"><div class="plaques"><p class="ville">Paris</p><p class="date">2020 – 2022</p></div>
+   <div class="pan"><h3>Applis mobiles et objets connectés</h3><p>J’étudie à l’ESGI. En alternance au siège de Carrefour, j’améliore le logiciel qui suit le stock des articles en promo.</p></div></article>
+  <article class="stop" data-i="8"><div class="plaques"><p class="ville">Re-Saclay</p><p class="date">2021 – 2022</p></div>
+   <div class="pan"><h3>Deuxième alternance</h3><p>De novembre à août, je fais le site de l’entreprise et un logiciel de gestion de budget.</p></div></article>
+  <article class="stop" data-i="9"><div class="plaques"><p class="ville">Vincennes</p><p class="date">2022 – 2024</p></div>
+   <div class="pan"><h3>Bac+5, architecte web</h3><p>Mastère à l’Institut F2I, en alternance chez Cloud 42 : une plateforme qui vend des licences de logiciels, et le site vitrine.</p></div></article>
+  <article class="stop" data-i="10"><div class="plaques"><p class="ville">Noisy-le-Grand</p><p class="date">Janv. – mars 2025</p></div>
+   <div class="pan"><h3>399 heures de formation</h3><p>J’apprends à travailler sur les gros systèmes informatiques, ceux qui font tourner les banques et les assurances.</p></div></article>
+  <article class="stop" data-i="11"><div class="plaques"><p class="ville">Astek</p><p class="date">Sept. – déc. 2025</p></div>
+   <div class="pan"><h3>Mission Euro Information</h3><p>Je maintiens des applications d’assurance. Et pendant deux semaines, je travaille sur le site de l’association Agir ensemble contre les VSS.</p></div></article>
+  <article class="stop" data-i="12"><div class="plaques"><p class="ville">Pacifica</p><p class="date">Janv. – juin 2026</p></div>
+   <div class="pan"><h3>Après l’accident, le recours</h3><p>Avec le Groupe Alteis, je développe et je corrige les programmes qui gèrent les recours après un sinistre.</p></div></article>
+  <article class="stop" data-i="13"><div class="plaques"><p class="ville">Brunoy</p><p class="date">Juil. – oct. 2026</p></div>
+   <div class="pan"><h3>Crédit Agricole Titres</h3><p>Avec le Groupe INTM, je maintiens des applications critiques, de l’analyse jusqu’à la mise en production.</p></div></article>
+  <article class="stop" data-i="14"><div class="plaques"><p class="ville">Aire des applis</p><p class="date">Fin 2026</p></div>
+   <div class="pan"><h3>Six applis publiées</h3><p>Faites sur mon temps libre, toutes sur Google Play. Gare-toi, tu peux les essayer juste en dessous.</p></div></article>
+
+  <div class="flash" id="flash"></div>
+  <div class="hud" role="group" aria-label="Tableau de bord">
+   <p class="mot" id="mot" role="status"></p>
+   <p class="lieu"><b id="annee">2014</b><span id="ville">Appuie sur lecture pour rouler</span></p>
+   <button class="joue appel" id="lecture" aria-label="Rouler tout seul"></button>
+   <button class="fl" id="prec" aria-label="Étape précédente" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+   <input type="range" id="curseur" min="0" max="14" step="0.01" value="0" aria-label="Avancer sur la route">
+   <button class="fl" id="suiv" aria-label="Étape suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+   <p class="vit"><b id="kmh">0</b> km/h</p>
+   <button id="klaxon"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M3 11.5c0-1 .8-1.7 1.7-1.7H9L18.500 4.600c.8-.5 1.800.1 1.800 1V22.400c0 .9-1 1.500-1.800 1L9 18.200H4.700C3.800 18.200 3 17.500 3 16.500z"/><path d="M23 9.500a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg><span id="bruit">Sonnette</span></button>
+  </div>
+ </div>
+</header>
+
+<section class="aire band" id="applis" aria-labelledby="t-applis">
+ <div>
+  <h2 class="sol" id="t-applis">Aire des applis</h2>
+  <p class="intro">Six places, six applis que j’ai faites sur mon temps libre. Prends le téléphone et essaie-les : ce sont des mini-démos, les vraies sont sur Google Play.</p>
+  <div class="places" id="places">
+   <div class="cote" id="gauche"></div>
+   <div class="tel"><div class="ecran" id="ecran"><div class="etat"><span id="heure">12:00</span><i></i></div><div class="trou"></div><div id="appli"></div><button class="retour" id="retour" aria-label="Revenir à l’accueil du téléphone"></button></div></div>
+   <div class="cote" id="droite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="coffre" id="coffre" aria-labelledby="t-coffre">
+ <canvas aria-hidden="true"></canvas>
+ <div>
+  <div class="txt"><h2 id="t-coffre">Dans le coffre</h2><p id="t-objets" role="status">Ce qui voyage toujours avec moi. Touche les objets pour les ranger.</p></div>
+  <div class="objets" id="objets"></div>
+ </div>
+</section>
+
+<section class="fin" aria-labelledby="t-dir">
+ <div class="band dir">
+  <div>
+   <h2 id="t-dir">Autres directions</h2>
+   <div class="poteau">
+    <a class="fleche" href="avant-ia.html"><span style="--f:var(--bleu);--t:#fff">Avant l’IA<small>mon ancien portfolio, avec le CV et tous les projets</small></span></a>
+    <a class="fleche" href="https://play.google.com/store/apps/developer?id=Quvntvn" target="_blank" rel="noopener"><span style="--f:var(--vert);--t:#fff">Toutes mes applis<small>sur Google Play</small></span></a>
+    <a class="fleche" href="https://thetiptop-jeu-concours.netlify.app/" target="_blank" rel="noopener"><span>Thé Tip Top<small>projet d’étudiant : un jeu-concours fictif avec sa roue de la fortune</small></span></a>
+    <a class="fleche" href="https://emoji-war.netlify.app/" target="_blank" rel="noopener"><span>Emoji War<small>un mini-jeu à cliquer, avec des héros en emojis</small></span></a>
+    <a class="fleche" href="https://alize-waron.netlify.app/" target="_blank" rel="noopener"><span>Coaching sportif<small>le site vitrine d’une coach de musculation</small></span></a>
+   </div>
+  </div>
+  <div class="sorties" aria-label="Sortie de 2026, entrée en 2027">
+   <div class="sortie"><b class="barre">2026</b><i></i></div>
+   <div class="sortie"><b>2027</b><i></i></div>
+  </div>
+ </div>
+ <footer class="pied band"><div>
+  <p>Un mot, une idée, un bug ? <a href="mailto:quentin.bucher.pro@gmail.com">quentin.bucher.pro@gmail.com</a></p>
+  <button class="repart" id="repart">Refaire la route</button>
+ </div></footer>
+</section>
+</main>
+
+<script src="js/dessin.js"></script>
+<script src="js/route.js"></script>
+<script src="js/applis.js"></script>
+</body>
+</html>
